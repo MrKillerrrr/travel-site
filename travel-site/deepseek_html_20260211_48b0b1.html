@@ -1,0 +1,365 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Світ на Долоні | Головна</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Poppins', 'Segoe UI', sans-serif;
+        }
+        body {
+            background: #fff;
+            color: #1e293b;
+            overflow-x: hidden;
+        }
+        html {
+            scroll-behavior: smooth;
+        }
+        /* Навігація */
+        nav {
+            background: rgba(2, 62, 138, 0.95);
+            backdrop-filter: blur(10px);
+            padding: 1rem 5%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+        }
+        .logo {
+            font-size: 1.8rem;
+            font-weight: 700;
+            color: white;
+            letter-spacing: 2px;
+        }
+        .logo span {
+            color: #ffb703;
+        }
+        .nav-links a {
+            color: white;
+            text-decoration: none;
+            margin-left: 2rem;
+            font-weight: 500;
+            padding: 0.5rem 1rem;
+            border-radius: 30px;
+            transition: 0.3s;
+        }
+        .nav-links a:hover, .nav-links a.active {
+            background: #ffb703;
+            color: #023e8a;
+        }
+        .container {
+            max-width: 1300px;
+            margin: 0 auto;
+            padding: 2rem 5%;
+        }
+        /* Hero з анімацією */
+        .hero {
+            background: linear-gradient(135deg, #0077b6, #023e8a);
+            color: white;
+            padding: 5rem 3rem;
+            border-radius: 40px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            margin-bottom: 4rem;
+            box-shadow: 0 20px 40px rgba(0,119,182,0.3);
+            animation: fadeInUp 1s ease;
+        }
+        .hero-text h1 {
+            font-size: 3.5rem;
+            line-height: 1.2;
+            margin-bottom: 1rem;
+        }
+        .hero-text p {
+            font-size: 1.3rem;
+            opacity: 0.95;
+            margin-bottom: 2rem;
+        }
+        .btn {
+            display: inline-block;
+            background: #ffb703;
+            color: #023e8a;
+            padding: 1rem 2.5rem;
+            border-radius: 50px;
+            text-decoration: none;
+            font-weight: 700;
+            font-size: 1.1rem;
+            transition: 0.3s;
+            box-shadow: 0 10px 20px rgba(255,183,3,0.3);
+        }
+        .btn:hover {
+            background: white;
+            transform: translateY(-5px);
+            box-shadow: 0 15px 30px rgba(0,0,0,0.2);
+        }
+        .hero-image {
+            font-size: 8rem;
+            animation: float 3s infinite;
+        }
+        @keyframes float {
+            0% { transform: translateY(0px); }
+            50% { transform: translateY(-20px); }
+            100% { transform: translateY(0px); }
+        }
+        @keyframes fadeInUp {
+            from { opacity: 0; transform: translateY(30px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        /* Фішки */
+        .features {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 2rem;
+            margin: 4rem 0;
+        }
+        .feature-card {
+            background: white;
+            padding: 2.5rem 1.5rem;
+            border-radius: 30px;
+            text-align: center;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.05);
+            transition: 0.3s;
+            border: 1px solid #e2e8f0;
+        }
+        .feature-card:hover {
+            transform: translateY(-15px);
+            box-shadow: 0 20px 40px rgba(0,119,182,0.1);
+            border-color: #0077b6;
+        }
+        .feature-icon {
+            font-size: 3rem;
+            margin-bottom: 1rem;
+        }
+        .section-title {
+            text-align: center;
+            font-size: 2.5rem;
+            color: #023e8a;
+            margin-bottom: 1rem;
+        }
+        .section-sub {
+            text-align: center;
+            color: #64748b;
+            font-size: 1.2rem;
+            margin-bottom: 3rem;
+        }
+        /* Відгуки */
+        .testimonials {
+            background: linear-gradient(145deg, #f8fafc, #f1f5f9);
+            padding: 4rem;
+            border-radius: 50px;
+            margin: 4rem 0;
+        }
+        .testimonial-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+            margin-top: 2rem;
+        }
+        .testimonial {
+            background: white;
+            padding: 2rem;
+            border-radius: 20px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.05);
+        }
+        .testimonial img {
+            width: 60px;
+            height: 60px;
+            border-radius: 50%;
+            margin-bottom: 1rem;
+            border: 3px solid #ffb703;
+        }
+        /* Блог */
+        .blog-preview {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+            gap: 2rem;
+            margin: 3rem 0;
+        }
+        .blog-card {
+            background: white;
+            border-radius: 20px;
+            overflow: hidden;
+            box-shadow: 0 10px 20px rgba(0,0,0,0.08);
+        }
+        .blog-img {
+            height: 220px;
+            background-size: cover;
+            background-position: center;
+        }
+        .blog-content {
+            padding: 1.8rem;
+        }
+        /* Підписка */
+        .newsletter {
+            background: #023e8a;
+            border-radius: 40px;
+            padding: 4rem;
+            text-align: center;
+            color: white;
+            margin: 4rem 0;
+        }
+        .newsletter input {
+            padding: 1rem 1.5rem;
+            width: 60%;
+            max-width: 400px;
+            border: none;
+            border-radius: 50px;
+            margin-right: 1rem;
+            font-size: 1rem;
+        }
+        .newsletter .btn {
+            background: #ffb703;
+            color: #023e8a;
+            border: none;
+            cursor: pointer;
+        }
+        footer {
+            background: #0f172a;
+            color: white;
+            padding: 3rem 5%;
+            margin-top: 4rem;
+        }
+        .footer-content {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 3rem;
+            max-width: 1300px;
+            margin: 0 auto;
+        }
+    </style>
+</head>
+<body>
+    <nav>
+        <div class="logo">🌍 Світ<span>наДолоні</span></div>
+        <div class="nav-links">
+            <a href="index.html" class="active">Головна</a>
+            <a href="destinations.html">Напрямки</a>
+            <a href="blog.html">Блог</a>
+            <a href="contacts.html">Контакти</a>
+        </div>
+    </nav>
+
+    <div class="container">
+        <div class="hero">
+            <div class="hero-text">
+                <h1>Подорожуй. Надихайся. Живи.</h1>
+                <p>Понад 5000 мандрівників обрали нас. Приєднуйся!</p>
+                <a href="destinations.html" class="btn">✨ Відкрити світ</a>
+            </div>
+            <div class="hero-image">🧳</div>
+        </div>
+
+        <div style="text-align: center; margin: 5rem 0 2rem;">
+            <h2 class="section-title">Чому тисячі туристів довіряють нам?</h2>
+            <p class="section-sub">Ми не просто продаємо тури — ми створюємо емоції</p>
+        </div>
+
+        <div class="features">
+            <div class="feature-card">
+                <div class="feature-icon">✈️</div>
+                <h3>400+</h3>
+                <p>ексклюзивних маршрутів</p>
+            </div>
+            <div class="feature-card">
+                <div class="feature-icon">🏆</div>
+                <h3>12 років</h3>
+                <p>досвіду у туризмі</p>
+            </div>
+            <div class="feature-card">
+                <div class="feature-icon">💎</div>
+                <h3>24/7</h3>
+                <p>підтримка клієнтів</p>
+            </div>
+            <div class="feature-card">
+                <div class="feature-icon">🌿</div>
+                <h3>Екотуризм</h3>
+                <p>відповідальні подорожі</p>
+            </div>
+        </div>
+
+        <div class="testimonials">
+            <h2 style="color: #023e8a; font-size: 2rem; text-align: center;">🍃 Відгуки мандрівників</h2>
+            <div class="testimonial-grid">
+                <div class="testimonial">
+                    <img src="https://randomuser.me/api/portraits/women/44.jpg" alt="user">
+                    <p style="font-style: italic;">"Неймовірний тур до Ісландії! Організація на вищому рівні, все продумано до дрібниць. Обов'язково повернуся!"</p>
+                    <h4>— Олена, Київ</h4>
+                </div>
+                <div class="testimonial">
+                    <img src="https://randomuser.me/api/portraits/men/32.jpg" alt="user">
+                    <p>"Подорож до Японії перевершила всі очікування. Гіди — справжні професіонали. Дякую за сакуру!"</p>
+                    <h4>— Андрій, Львів</h4>
+                </div>
+                <div class="testimonial">
+                    <img src="https://randomuser.me/api/portraits/women/68.jpg" alt="user">
+                    <p>"Карпати взимку — це казка! Затишні котеджі, смачна кухня, шале. Раджу всім!"</p>
+                    <h4>— Марія, Одеса</h4>
+                </div>
+            </div>
+        </div>
+
+        <h2 class="section-title">📰 Останні статті блогу</h2>
+        <div class="blog-preview">
+            <div class="blog-card">
+                <div class="blog-img" style="background-image: url('https://images.unsplash.com/photo-1506905925346-21bda4d32df4?w=600');"></div>
+                <div class="blog-content">
+                    <h3>10 місць, які варто відвідати влітку</h3>
+                    <p style="color: #666; margin: 0.5rem 0;">Хорватія, Греція, Італія, Чорногорія...</p>
+                    <a href="blog.html" style="color: #0077b6; font-weight: 600;">Читати →</a>
+                </div>
+            </div>
+            <div class="blog-card">
+                <div class="blog-img" style="background-image: url('https://images.unsplash.com/photo-1516483638261-f4dbaf036963?w=600');"></div>
+                <div class="blog-content">
+                    <h3>Як зібрати рюкзак у довгу подорож</h3>
+                    <p style="color: #666; margin: 0.5rem 0;">Список необхідних речей, лайфхаки</p>
+                    <a href="blog.html" style="color: #0077b6; font-weight: 600;">Читати →</a>
+                </div>
+            </div>
+            <div class="blog-card">
+                <div class="blog-img" style="background-image: url('https://images.unsplash.com/photo-1530789253388-582c481c54b0?w=600');"></div>
+                <div class="blog-content">
+                    <h3>Самостійні подорожі vs Тури</h3>
+                    <p style="color: #666; margin: 0.5rem 0;">Плюси, мінуси, економія та безпека</p>
+                    <a href="blog.html" style="color: #0077b6; font-weight: 600;">Читати →</a>
+                </div>
+            </div>
+        </div>
+
+        <div class="newsletter">
+            <h2 style="font-size: 2.5rem; margin-bottom: 1rem;">📩 Не пропусти мрію</h2>
+            <p style="margin-bottom: 2rem; font-size: 1.2rem;">Підпишись — отримуй гарячі пропозиції першим</p>
+            <input type="email" placeholder="Твій email">
+            <button class="btn">Підписатися</button>
+        </div>
+    </div>
+
+    <footer>
+        <div class="footer-content">
+            <div>
+                <h3 style="color: #ffb703;">🌍 Світ на Долоні</h3>
+                <p style="margin-top: 1rem; color: #cbd5e1;">Твоє вікно у великі подорожі. Працюємо з 2012 року.</p>
+            </div>
+            <div>
+                <h4>Навігація</h4>
+                <p><a href="index.html" style="color: #cbd5e1; text-decoration: none;">Головна</a></p>
+                <p><a href="destinations.html" style="color: #cbd5e1; text-decoration: none;">Напрямки</a></p>
+                <p><a href="blog.html" style="color: #cbd5e1; text-decoration: none;">Блог</a></p>
+            </div>
+            <div>
+                <h4>Контакти</h4>
+                <p>☎️ +380 (44) 123 45 67</p>
+                <p>✉️ hello@svit.com</p>
+            </div>
+        </div>
+        <p style="text-align: center; margin-top: 3rem; color: #94a3b8;">© 2024 Світ на Долоні. Всі права захищені.</p>
+    </footer>
+</body>
+</html>

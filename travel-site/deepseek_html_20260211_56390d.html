@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Блог та Галерея | Подорожі</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Segoe UI', sans-serif; }
+        nav {
+            background: #023e8a; padding: 1rem 5%; display: flex; justify-content: space-between; align-items: center;
+        }
+        .logo { font-size: 1.8rem; font-weight: 700; color: white; }
+        .logo span { color: #ffb703; }
+        .nav-links a { color: white; text-decoration: none; margin-left: 2rem; padding: 0.5rem 1rem; border-radius: 30px; }
+        .nav-links a:hover, .nav-links a.active { background: #ffb703; color: #023e8a; }
+        .container { max-width: 1300px; margin: 2rem auto; padding: 0 5%; }
+        h1 { color: #023e8a; font-size: 3rem; margin-bottom: 0.5rem; }
+        .blog-grid {
+            display: grid; grid-template-columns: repeat(auto-fit, minmax(380px, 1fr)); gap: 2.5rem; margin: 3rem 0;
+        }
+        .blog-post {
+            background: white; border-radius: 30px; overflow: hidden; box-shadow: 0 10px 25px rgba(0,0,0,0.05);
+            transition: 0.3s;
+        }
+        .blog-post:hover { transform: scale(1.02); }
+        .blog-img { height: 240px; background-size: cover; }
+        .blog-text { padding: 2rem; }
+        .meta { color: #0077b6; font-weight: 600; margin-bottom: 0.5rem; }
+        .gallery {
+            display: grid; grid-template-columns: repeat(auto-fill, minmax(200px, 1fr)); gap: 1.5rem; margin: 4rem 0;
+        }
+        .gallery-item {
+            height: 200px; background-size: cover; border-radius: 20px; transition: 0.3s;
+        }
+        .gallery-item:hover { transform: scale(1.05); box-shadow: 0 15px 30px rgba(0,0,0,0.2); }
+        footer { background: #0f172a; color: white; text-align: center; padding: 2rem; margin-top: 3rem; }
+    </style>
+</head>
+<body>
+   

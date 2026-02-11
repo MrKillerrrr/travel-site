@@ -1,0 +1,225 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Напрямки | Світ на Долоні</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Segoe UI', sans-serif; }
+        body { background: #f8fafc; }
+        nav {
+            background: #023e8a; padding: 1rem 5%; display: flex; justify-content: space-between;
+            align-items: center; position: sticky; top: 0; z-index: 100;
+        }
+        .logo { font-size: 1.8rem; font-weight: 700; color: white; }
+        .logo span { color: #ffb703; }
+        .nav-links a { color: white; text-decoration: none; margin-left: 2rem; padding: 0.5rem 1rem; border-radius: 30px; }
+        .nav-links a:hover, .nav-links a.active { background: #ffb703; color: #023e8a; }
+        .container { max-width: 1400px; margin: 0 auto; padding: 2rem 5%; }
+        h1 { font-size: 3rem; color: #023e8a; margin-bottom: 0.5rem; }
+        .filter-bar {
+            display: flex; gap: 1rem; flex-wrap: wrap; margin: 3rem 0; justify-content: center;
+        }
+        .filter-btn {
+            background: white; border: 1px solid #cbd5e1; padding: 0.8rem 1.8rem; border-radius: 40px;
+            font-weight: 600; cursor: pointer; transition: 0.2s;
+        }
+        .filter-btn.active, .filter-btn:hover {
+            background: #023e8a; color: white; border-color: #023e8a;
+        }
+        .destinations-grid {
+            display: grid; grid-template-columns: repeat(auto-fill, minmax(320px, 1fr)); gap: 2.5rem;
+        }
+        .card {
+            background: white; border-radius: 30px; overflow: hidden; box-shadow: 0 10px 25px rgba(0,0,0,0.05);
+            transition: 0.3s; opacity: 0; animation: fadeIn 0.5s forwards;
+        }
+        @keyframes fadeIn { to { opacity: 1; } }
+        .card:hover { transform: translateY(-12px); box-shadow: 0 25px 45px rgba(2,62,138,0.15); }
+        .card-img { height: 220px; background-size: cover; background-position: center; }
+        .card-body { padding: 1.8rem; }
+        .price-badge {
+            background: #ffb703; color: #023e8a; font-weight: 700; padding: 0.3rem 1rem;
+            border-radius: 30px; display: inline-block; margin-bottom: 1rem;
+        }
+        .btn-small {
+            background: #0077b6; color: white; padding: 0.7rem 1.8rem; border-radius: 40px;
+            text-decoration: none; display: inline-block; margin-top: 1rem; font-weight: 600;
+        }
+        .slider {
+            margin: 4rem 0; background: #023e8a; border-radius: 40px; padding: 3rem; color: white;
+            display: flex; align-items: center; justify-content: space-between;
+        }
+        .slider-content { flex: 1; }
+        .slider h2 { font-size: 2rem; margin-bottom: 1rem; }
+        footer {
+            background: #0f172a; color: white; padding: 3rem; text-align: center; margin-top: 4rem;
+        }
+    </style>
+</head>
+<body>
+    <nav>
+        <div class="logo">🌍 Світ<span>наДолоні</span></div>
+        <div class="nav-links">
+            <a href="index.html">Головна</a>
+            <a href="destinations.html" class="active">Напрямки</a>
+            <a href="blog.html">Блог</a>
+            <a href="contacts.html">Контакти</a>
+        </div>
+    </nav>
+
+    <div class="container">
+        <h1>🗺️ Обери свій ідеальний маршрут</h1>
+        <p style="font-size: 1.3rem; color: #475569; margin-bottom: 2rem;">12 країн, 45 міст, безмежні враження</p>
+        
+        <div class="filter-bar">
+            <button class="filter-btn active">Всі</button>
+            <button class="filter-btn">Європа</button>
+            <button class="filter-btn">Азія</button>
+            <button class="filter-btn">Америка</button>
+            <button class="filter-btn">Україна</button>
+        </div>
+
+        <div class="destinations-grid">
+            <!-- 12 напрямків -->
+            <div class="card" data-cat="європа">
+                <div class="card-img" style="background-image: url('https://images.unsplash.com/photo-1499856871958-5b9627545d1a?w=600');"></div>
+                <div class="card-body">
+                    <span class="price-badge">від 780€</span>
+                    <h2 style="color: #023e8a;">Париж, Франція</h2>
+                    <p style="color: #475569; margin: 0.5rem 0;">Місто закоханих, Лувр, Ейфелева вежа</p>
+                    <a href="contacts.html" class="btn-small">Забронювати</a>
+                </div>
+            </div>
+            <div class="card" data-cat="азія">
+                <div class="card-img" style="background-image: url('https://images.unsplash.com/photo-1545569341-973eb83cf6da?w=600');"></div>
+                <div class="card-body">
+                    <span class="price-badge">від 1450$</span>
+                    <h2>Кіото, Японія</h2>
+                    <p>Храми, сакура, чайні церемонії</p>
+                    <a href="contacts.html" class="btn-small">Забронювати</a>
+                </div>
+            </div>
+            <div class="card" data-cat="європа">
+                <div class="card-img" style="background-image: url('https://images.unsplash.com/photo-1533105079780-92b9be482077?w=600');"></div>
+                <div class="card-body">
+                    <span class="price-badge">від 1100€</span>
+                    <h2>Санторіні, Греція</h2>
+                    <p>Білосніжні будинки, захід сонця</p>
+                    <a href="contacts.html" class="btn-small">Забронювати</a>
+                </div>
+            </div>
+            <div class="card" data-cat="україна">
+                <div class="card-img" style="background-image: url('https://images.unsplash.com/photo-1526392060635-9d6019884377?w=600');"></div>
+                <div class="card-body">
+                    <span class="price-badge">від 180$</span>
+                    <h2>Львів, Україна</h2>
+                    <p>Кава, шоколад, атмосфера</p>
+                    <a href="contacts.html" class="btn-small">Забронювати</a>
+                </div>
+            </div>
+            <div class="card" data-cat="азія">
+                <div class="card-img" style="background-image: url('https://images.unsplash.com/photo-1512453979798-5ea266f8880c?w=600');"></div>
+                <div class="card-body">
+                    <span class="price-badge">від 950$</span>
+                    <h2>Дубай, ОАЕ</h2>
+                    <p>Хмарочоси, пустеля, шопінг</p>
+                    <a href="contacts.html" class="btn-small">Забронювати</a>
+                </div>
+            </div>
+            <div class="card" data-cat="америка">
+                <div class="card-img" style="background-image: url('https://images.unsplash.com/photo-1514923994637-5906345d08c4?w=600');"></div>
+                <div class="card-body">
+                    <span class="price-badge">від 1650$</span>
+                    <h2>Нью-Йорк, США</h2>
+                    <p>Манхеттен, Статуя Свободи</p>
+                    <a href="contacts.html" class="btn-small">Забронювати</a>
+                </div>
+            </div>
+            <div class="card" data-cat="європа">
+                <div class="card-img" style="background-image: url('https://images.unsplash.com/photo-1513635269975-59663e0ac1ad?w=600');"></div>
+                <div class="card-body">
+                    <span class="price-badge">від 890€</span>
+                    <h2>Лондон, Велика Британія</h2>
+                    <p>Біг-Бен, королівська варта</p>
+                    <a href="contacts.html" class="btn-small">Забронювати</a>
+                </div>
+            </div>
+            <div class="card" data-cat="україна">
+                <div class="card-img" style="background-image: url('https://images.unsplash.com/photo-1506744038136-46273834b3fb?w=600');"></div>
+                <div class="card-body">
+                    <span class="price-badge">від 320$</span>
+                    <h2>Карпати, Україна</h2>
+                    <p>Гори, водоспади, гуцули</p>
+                    <a href="contacts.html" class="btn-small">Забронювати</a>
+                </div>
+            </div>
+            <div class="card" data-cat="європа">
+                <div class="card-img" style="background-image: url('https://images.unsplash.com/photo-1528728329032-2972f65dfb3f?w=600');"></div>
+                <div class="card-body">
+                    <span class="price-badge">від 720€</span>
+                    <h2>Рим, Італія</h2>
+                    <p>Колізей, Ватикан, паста</p>
+                    <a href="contacts.html" class="btn-small">Забронювати</a>
+                </div>
+            </div>
+            <div class="card" data-cat="азія">
+                <div class="card-img" style="background-image: url('https://images.unsplash.com/photo-1552733407-5d5c46c3bb3b?w=600');"></div>
+                <div class="card-body">
+                    <span class="price-badge">від 1050$</span>
+                    <h2>Балі, Індонезія</h2>
+                    <p>Пляжі, рисові тераси</p>
+                    <a href="contacts.html" class="btn-small">Забронювати</a>
+                </div>
+            </div>
+            <div class="card" data-cat="європа">
+                <div class="card-img" style="background-image: url('https://images.unsplash.com/photo-1519677100203-a0e668c92439?w=600');"></div>
+                <div class="card-body">
+                    <span class="price-badge">від 650€</span>
+                    <h2>Барселона, Іспанія</h2>
+                    <p>Гауді, тапас, море</p>
+                    <a href="contacts.html" class="btn-small">Забронювати</a>
+                </div>
+            </div>
+            <div class="card" data-cat="америка">
+                <div class="card-img" style="background-image: url('https://images.unsplash.com/photo-1514923994637-5906345d08c4?w=600');"></div>
+                <div class="card-body">
+                    <span class="price-badge">від 2100$</span>
+                    <h2>Канкун, Мексика</h2>
+                    <p>Кариби, майя, сенот</p>
+                    <a href="contacts.html" class="btn-small">Забронювати</a>
+                </div>
+            </div>
+        </div>
+
+        <div class="slider">
+            <div class="slider-content">
+                <h2>✨ Гаряча пропозиція</h2>
+                <p style="font-size: 1.4rem; margin-bottom: 1rem;">Мальдіви — листопад! Райські острови за 1499$</p>
+                <a href="contacts.html" style="background: #ffb703; color: #023e8a; padding: 0.8rem 2rem; border-radius: 40px; text-decoration: none; font-weight: 700;">Отримати знижку</a>
+            </div>
+            <div style="font-size: 5rem;">🏝️</div>
+        </div>
+    </div>
+    <footer>
+        <p>© 2024 Світ на Долоні. Мрій сміливо!</p>
+    </footer>
+    <script>
+        // Простий фільтр (для демонстрації)
+        const buttons = document.querySelectorAll('.filter-btn');
+        const cards = document.querySelectorAll('.card');
+        buttons.forEach(btn => {
+            btn.addEventListener('click', function() {
+                buttons.forEach(b => b.classList.remove('active'));
+                this.classList.add('active');
+                const filter = this.innerText.toLowerCase();
+                cards.forEach(card => {
+                    if(filter === 'всі') card.style.display = 'block';
+                    else if(card.dataset.cat === filter) card.style.display = 'block';
+                    else card.style.display = 'none';
+                });
+            });
+        });
+    </script>
+</body>
+</html>
